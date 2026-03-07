@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Privacy Policy – Plinth</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0a0f;
+      --surface: #111118;
+      --border: #1e1e2e;
+      --accent: #7c6af7;
+      --accent-soft: rgba(124, 106, 247, 0.12);
+      --text: #e8e8f0;
+      --muted: #7a7a9a;
+      --mono: 'DM Mono', monospace;
+      --sans: 'Sora', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    /* Nav */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 2rem;
+      background: rgba(10, 10, 15, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-logo span {
+      color: var(--accent);
+    }
+
+    nav a.back {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: color 0.2s;
+    }
+
+    nav a.back:hover { color: var(--text); }
+
+    /* Hero */
+    .hero {
+      padding: 5rem 2rem 3rem;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .tag {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(124, 106, 247, 0.25);
+      padding: 0.3rem 0.8rem;
+      border-radius: 100px;
+      margin-bottom: 1.5rem;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1rem;
+      font-weight: 300;
+    }
+
+    .hero p strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Divider */
+    .divider {
+      max-width: 760px;
+      margin: 0 auto;
+      border: none;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Content */
+    .content {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 3rem 2rem 6rem;
+    }
+
+    .section {
+      margin-bottom: 3rem;
+      padding: 2rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .section::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px;
+      height: 100%;
+      background: linear-gradient(to bottom, var(--accent), transparent);
+      border-radius: 3px 0 0 3px;
+    }
+
+    .section-number {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      margin-bottom: 0.6rem;
+      display: block;
+    }
+
+    h2 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+      color: var(--text);
+    }
+
+    p {
+      color: #b0b0c8;
+      font-size: 0.95rem;
+      margin-bottom: 0.8rem;
+    }
+
+    p:last-child { margin-bottom: 0; }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0.5rem 0;
+    }
+
+    ul li {
+      color: #b0b0c8;
+      font-size: 0.95rem;
+      padding: 0.35rem 0;
+      padding-left: 1.4rem;
+      position: relative;
+    }
+
+    ul li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-size: 0.8rem;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(124, 106, 247, 0.3);
+      transition: border-color 0.2s;
+    }
+
+    a:hover { border-color: var(--accent); }
+
+    /* Highlight box */
+    .highlight {
+      background: var(--accent-soft);
+      border: 1px solid rgba(124, 106, 247, 0.2);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin-top: 1rem;
+    }
+
+    .highlight p {
+      color: var(--text);
+      font-size: 0.9rem;
+      margin: 0;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 2rem;
+      text-align: center;
+    }
+
+    footer .footer-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    footer .logo {
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    footer .logo span { color: var(--accent); }
+
+    footer .links {
+      display: flex;
+      gap: 2rem;
+    }
+
+    footer .links a {
+      font-size: 0.85rem;
+      color: var(--muted);
+      border: none;
+      transition: color 0.2s;
+    }
+
+    footer .links a:hover { color: var(--text); }
+
+    footer .copy {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 600px) {
+      nav { padding: 1rem 1.25rem; }
+      .hero { padding: 3rem 1.25rem 2rem; }
+      .content { padding: 2rem 1.25rem 4rem; }
+      .section { padding: 1.5rem; }
+      footer .links { gap: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="https://venceem.github.io/" class="nav-logo">Plinth<span>.</span></a>
+    <a href="https://venceem.github.io/" class="back">← Back to home</a>
+  </nav>
+
+  <div class="hero">
+    <div class="tag">Legal</div>
+    <h1>Privacy Policy</h1>
+    <p>Last updated: <strong>March 7, 2026</strong> &nbsp;·&nbsp; MrCee Labs &nbsp;·&nbsp; Plinth Expense Tracker</p>
+  </div>
+
+  <hr class="divider" />
+
+  <div class="content">
+
+    <div class="section">
+      <span class="section-number">01 — Overview</span>
+      <h2>Our Commitment to Your Privacy</h2>
+      <p>Plinth ("we", "our", or "us") is an expense tracker app built and maintained by MrCee Labs. We take your privacy seriously. This policy explains what data we collect, how we use it, and your rights regarding your information.</p>
+      <p>By using Plinth, you agree to the terms described in this Privacy Policy.</p>
+    </div>
+
+    <div class="section">
+      <span class="section-number">02 — Data We Collect</span>
+      <h2>Information We Collect</h2>
+      <p>We collect only what is necessary to provide and improve our service:</p>
+      <ul>
+        <li><strong>Google Account Information</strong> — When you sign in with Google, we receive your name, email address, and profile picture from Google OAuth.</li>
+        <li><strong>Financial Transaction Data</strong> — Expenses, income entries, categories, and budgets you create within the app.</li>
+        <li><strong>Device Information</strong> — Basic device info for crash reporting and performance monitoring.</li>
+        <li><strong>Usage Data</strong> — Anonymous analytics to understand how features are used and improve the app.</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <span class="section-number">03 — How We Use Your Data</span>
+      <h2>Use of Information</h2>
+      <p>Your data is used exclusively to provide the Plinth service:</p>
+      <ul>
+        <li>To authenticate your account via Google Sign-In</li>
+        <li>To sync your financial data securely across your devices</li>
+        <li>To provide cloud backup and restore functionality</li>
+        <li>To improve app performance and fix bugs</li>
+      </ul>
+      <div class="highlight">
+        <p>🔒 We do <strong>not</strong> sell, rent, or share your personal data or financial information with third parties for advertising or marketing purposes.</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <span class="section-number">04 — Google OAuth & Sign-In</span>
+      <h2>Google Sign-In Data</h2>
+      <p>Plinth uses Google OAuth 2.0 solely to authenticate users. When you sign in with Google, we access:</p>
+      <ul>
+        <li>Your basic profile (name, email, profile photo)</li>
+        <li>A unique Google user ID to identify your account</li>
+      </ul>
+      <p>We do not access your Google Drive, Gmail, contacts, or any other Google services beyond authentication. Your Google credentials are never stored on our servers.</p>
+    </div>
+
+    <div class="section">
+      <span class="section-number">05 — Data Storage & Security</span>
+      <h2>How We Store Your Data</h2>
+      <p>Your data is stored using Firebase (Google Cloud infrastructure), which provides industry-standard security including encryption in transit and at rest.</p>
+      <p>Transaction data stored locally on your device remains on your device until you choose to sync. Cloud sync is optional and user-initiated.</p>
+    </div>
+
+    <div class="section">
+      <span class="section-number">06 — Data Retention & Deletion</span>
+      <h2>Your Right to Delete</h2>
+      <p>You can delete your account and all associated data at any time from within the Plinth app settings. Upon deletion, all your data is permanently removed from our servers within 30 days.</p>
+      <p>To request data deletion directly, contact us at: <a href="mailto:vencee.manansala@gmail.com">vencee.manansala@gmail.com</a></p>
+    </div>
+
+    <div class="section">
+      <span class="section-number">07 — Children's Privacy</span>
+      <h2>Children Under 13</h2>
+      <p>Plinth is not directed at children under the age of 13. We do not knowingly collect personal information from children. If you believe a child has provided us with personal information, please contact us and we will delete it promptly.</p>
+    </div>
+
+    <div class="section">
+      <span class="section-number">08 — Changes to This Policy</span>
+      <h2>Policy Updates</h2>
+      <p>We may update this Privacy Policy from time to time. When we do, we will update the "Last updated" date at the top of this page. Continued use of Plinth after changes constitutes acceptance of the updated policy.</p>
+    </div>
+
+    <div class="section">
+      <span class="section-number">09 — Contact</span>
+      <h2>Get in Touch</h2>
+      <p>If you have any questions, concerns, or requests regarding this Privacy Policy or your data, please contact us:</p>
+      <ul>
+        <li>Email: <a href="mailto:vencee.manansala@gmail.com">vencee.manansala@gmail.com</a></li>
+        <li>Developer: MrCee Labs</li>
+        <li>App: Plinth – Smart Expense Tracker</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="logo">Plinth<span>.</span></div>
+      <div class="links">
+        <a href="https://venceem.github.io/">Home</a>
+        <a href="mailto:vencee.manansala@gmail.com">Contact</a>
+        <a href="https://play.google.com/store/apps/details?id=com.cee.plinth">Google Play</a>
+      </div>
+      <div class="copy">© 2026 MrCee Labs · All rights reserved</div>
+    </div>
+  </footer>
+
+</body>
+</html>
